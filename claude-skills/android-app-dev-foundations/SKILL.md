@@ -3,8 +3,8 @@ name: android-app-dev-foundations
 description: >
   Kotlin + Jetpack Compose + GradleでAndroidアプリを開発する際に繰り返し踏みがちな
   技術的な落とし穴をまとめた汎用Skill。Kotlin 2.0以降でComposeを使うためのCompiler
-  Gradleプラグイン必須化、RoomのDBスキーマ変更時のMigration運用、WorkManagerで
-  15分未満の間隔の定期実行が必要な場合の自己連鎖パターン、複数コルーチンから並行に
+  Gradleプラグイン必須化、RoomのDBスキーマ変更時のMigration運用(スキーマJSONは
+  書き出さず手書きMigrationで管理)、WorkManagerで15分未満の間隔の定期実行が必要な場合の自己連鎖パターン、複数コルーチンから並行に
   呼ばれる登録/解除処理の直列化とキャンセル安全性、位置情報(Geofencing/継続的な
   位置追跡)を使う場合の精度・権限・バックグラウンド制約まわりの注意点を扱う。
   Android(Kotlin/Compose)アプリの新規開発・機能追加で、Gradle/Composeプラグイン
@@ -41,6 +41,10 @@ Kotlin + Jetpack Compose + Gradle構成のAndroidアプリでは、プロジェ�
 - `fallbackToDestructiveMigration()`は、対応するMigrationが存在しない古い
   バージョンからの更新時のみ働く最終手段として残し、通常のスキーマ変更では
   使わない(実運用でのデータ消失に直結するため)。
+- スキーマファイルは書き出さない: `@Database(exportSchema = false)`とし、kspの
+  `room.schemaLocation`も設定しない。変更内容はMigrationに手書きする(スマホ単体
+  開発ではビルド時生成のスキーマJSONをコミットする運用が回らないため。この運用で
+  oboetotteはversion 33まで到達)。
 
 ## WorkManagerで15分未満の間隔の定期実行が必要な場合
 
