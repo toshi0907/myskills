@@ -4,8 +4,8 @@ description: >
   Kotlin + Jetpack Compose + GradleでAndroidアプリを開発する際に繰り返し踏みがちな
   技術的な落とし穴をまとめた汎用Skill。Kotlin 2.0以降でComposeを使うためのCompiler
   Gradleプラグイン必須化、RoomのDBスキーマ変更時のMigration運用(スキーマJSONは
-  書き出さず手書きMigrationで管理)、WorkManagerで15分未満の間隔の定期実行が必要な場合の自己連鎖パターン、複数コルーチンから並行に
-  呼ばれる登録/解除処理の直列化とキャンセル安全性、位置情報(Geofencing/継続的な
+  書き出さず手書きMigrationで管理)、WorkManagerで15分未満の間隔の定期実行が
+  必要な場合の自己連鎖パターン、複数コルーチンから並行に呼ばれる登録/解除処理の直列化とキャンセル安全性、位置情報(Geofencing/継続的な
   位置追跡)を使う場合の精度・権限・バックグラウンド制約まわりの注意点を扱う。
   Android(Kotlin/Compose)アプリの新規開発・機能追加で、Gradle/Composeプラグイン
   構成、DBスキーマ変更、定期実行処理、非同期処理の排他制御、位置情報機能の実装を
